@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081326">
+  <meta name="description" content="SPOTTER is a privacy-conscious, AI-assisted digital safety platform for reviewing suspicious messages, links, calls, images, audio, video and documents.">
+  <title>SPOTTER — Digital Safety Intelligence</title>
+  <link rel="icon" href="/assets/spotter-eye-logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="/src/styles.css">
+  <script src="/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+  <link rel="stylesheet" href="/src/redesign.css">
+  <link rel="stylesheet" href="/src/glass.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="SPOTTER home">
+        <span class="brand-image-wrap"><img src="/assets/spotter-eye-logo.jpg" alt="SPOTTER eye logo" class="brand-image"></span>
+        <span class="brand-copy"><strong>SPOTTER</strong><small>DIGITAL SAFETY</small></span>
+      </a>
+      <div class="side-caption">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span><span>Home</span></button>
+        <button class="nav-item" data-view="investigate"><span class="nav-icon">⌕</span><span>Check</span></button>
+        <button class="nav-item" data-view="communications"><span class="nav-icon">▤</span><span>Conversations</span></button>
+        <button class="nav-item" data-view="intelligence"><span class="nav-icon">◎</span><span>Local scams</span></button>
+        <button class="nav-item" data-view="history"><span class="nav-icon">◷</span><span>History</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-mini"><span class="status-dot"></span><div><b>Privacy mode</b><small>Temporary evidence processing</small></div></div>
+        <button class="nav-item" data-view="account"><span class="nav-icon">⚙</span><span>Privacy</span></button>
+        <div class="sidebar-foot">SPOTTER <span>v2.0 · NETLIFY EDITION</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuToggle" aria-label="Open navigation">☰</button>
+        <div class="breadcrumbs"><span>SPOTTER</span><i>/</i><strong id="currentSection">Home</strong></div>
+        <div class="top-actions">
+          <span class="connection-pill" id="serviceStatus"><i></i> Checking services</span>
+          <button class="icon-button" id="themeToggle" title="Toggle colour theme" aria-label="Toggle colour theme">☼</button>
+          
+        </div>
+      </header>
+
+      <section class="page-view active" id="view-dashboard">
+        <div class="welcome-row">
+          <div>
+            <h1>Think before you trust.</h1>
+            <p class="subhead">Spot scams before they reach you. Your digital safety starts with one simple check.</p>
+            <div class="welcome-actions"><button class="button secondary" data-go="communications">Import a conversation</button><span class="hint">The box opens the full scanner, where you review before sending.</span></div>
+          </div>
+          <div class="stage">
+            <div class="quick"><label for="quickText">Got a suspicious message or link?</label><textarea id="quickText" placeholder="Paste it here"></textarea><button class="button primary" id="quickGo" type="button">Start an investigation</button><button class="text-button" id="quickFile" type="button">Or add a photo, audio, video or document (20 MB each)</button></div>
+            <div class="examples" aria-label="Example scams"><p><b>Example: bank</b>“Your account is blocked. Send your OTP.”</p><p><b>Example: prize</b>“You won! Pay a fee to claim it.”</p><p><b>Example: job</b>“Earn daily from home. Deposit first.”</p></div>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-icon blue">⌕</span><div><strong id="statTotal">—</strong><small>Saved investigations</small></div><span class="stat-note">This browser</span></article>
+          <article class="stat-card"><span class="stat-icon teal">◈</span><div><strong>6+</strong><small>Evidence categories</small></div><span class="stat-note">Text to media</span></article>
+          <article class="stat-card"><span class="stat-icon violet">⌖</span><div><strong>5 levels</strong><small>Investigation scope</small></div><span class="stat-note">Local → global</span></article>
+        </div>
+
+        <div class="section-title-row"><div><div class="eyebrow">START WITH WHAT YOU HAVE</div><h2>What do you want to check?</h2></div><button class="text-button" data-go="investigate">Open full scanner ↗</button></div>
+        <div class="evidence-grid">
+          <button class="evidence-card" data-kind="message"><span class="evidence-graphic blue">▤</span><strong>Messages & links</strong><small>SMS, email, URLs and screenshots</small><span class="card-arrow">↗</span></button>
+          <button class="evidence-card" data-kind="communication"><span class="evidence-graphic teal">☏</span><strong>Calls & conversations</strong><small>Chat exports, call logs and transcripts</small><span class="card-arrow">↗</span></button>
+          <button class="evidence-card" data-kind="media"><span class="evidence-graphic violet">▧</span><strong>Images & video</strong><small>Photos, screenshots and video files</small><span class="card-arrow">↗</span></button>
+          <button class="evidence-card" data-kind="documents"><span class="evidence-graphic amber">▱</span><strong>Audio & documents</strong><small>Voice notes, recordings and PDFs</small><span class="card-arrow">↗</span></button>
+        </div>
+
+        <div class="lower-grid">
+          <section class="panel-card"><div class="panel-heading"><div><div class="eyebrow">RECENT ACTIVITY</div><h3>Recent investigations</h3></div><button class="text-button" data-go="history">View all</button></div><div id="dashboardHistory" class="empty-state compact">Your saved reports will appear here.</div></section>
+          <section class="panel-card safety-card"><div class="safety-mark">✳</div><div class="eyebrow">A QUICK SAFETY REMINDER</div><h3>Pause before you pay or share.</h3><p>Never share OTPs, PINs or passwords. Verify unexpected requests using a phone number or website you already trust.</p><a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">India Cyber Crime Portal ↗</a><div class="safety-more">
+            <div><h4>Stop if someone</h4><ul><li>rushes or threatens you, such as with a “digital arrest”</li><li>asks for an OTP, PIN or password</li><li>asks you to pay first to get a prize, job or loan</li><li>asks you to install an app or share your screen</li></ul></div>
+            <div><h4>Before you pay</h4><ul><li>You never need your UPI PIN to receive money</li><li>Check the name shown in your payment app</li><li>Call the person or company on a number you already trust</li></ul></div>
+            <div><h4>If you’ve already paid</h4><ul><li>Call <a href="tel:1930">1930</a>, the cyber crime helpline, straight away</li><li>Tell your bank and ask it to block the card or account</li><li>Keep screenshots, transaction IDs and phone numbers</li><li>Report it at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a></li></ul></div>
+          </div>
+          </section>
+        </div>
+      <div class="info"><h2>How it works</h2><ol><li><b>Add what you received.</b> A message, link, file or chat export.</li><li><b>Review and send.</b> Nothing is sent until you confirm.</li><li><b>Read the report.</b> Warning signs, uncertainty and next steps.</li></ol><h2>Common questions</h2><details><summary>Can SPOTTER tell if a video or voice is AI-made?</summary><p>No, not reliably. It reviews what the content says and shows, not whether it is genuine.</p></details><details><summary>Who can see my reports?</summary><p>Saved reports are linked to this browser, not to a name or email. Clearing browser data loses access to them.</p></details><details><summary>What happens to my files?</summary><p>They go to temporary storage and Google Gemini for the check, and SPOTTER then deletes its temporary copy. Google’s own data terms apply.</p></details><details><summary>Does a low score mean it is safe?</summary><p>No. It means few warning signs were found. Confirm requests yourself.</p></details><footer>SPOTTER gives risk indicators, not proof. <a href="/privacy.html">Privacy and data use</a></footer></div>
+</section>
+
+      <section class="page-view" id="view-investigate">
+        <div class="page-heading"><div class="eyebrow">AI-ASSISTED EVIDENCE REVIEW</div><h1>Check</h1><p>Describe what happened, add evidence and choose how deeply you want SPOTTER to review it.</p></div>
+        <div class="investigation-layout">
+          <div class="form-column">
+            <section class="panel-card form-card">
+              <div class="panel-heading"><div><div class="eyebrow">STEP 01 · YOUR CONCERN</div><h3>What would you like to check?</h3></div><span class="step-chip">01 / 03</span></div>
+              <label for="concernInput">YOUR QUESTION OR CONCERN</label>
+              <textarea id="concernInput" class="large-textarea" maxlength="3000" placeholder="Example: Someone claiming to be from my bank called and sent this link. They asked me to verify my account. Is this suspicious? What should I do?"></textarea>
+              <div class="field-meta"><span>Describe it in your own words. Tamil, Hindi and English are welcome.</span><span id="concernCount">0 / 3000</span></div>
+              <label for="evidenceInput" class="field-label-spaced">MESSAGE, CHAT, URL OR TRANSCRIPT <span class="optional">OPTIONAL</span></label>
+              <textarea id="evidenceInput" class="evidence-textarea" maxlength="30000" placeholder="Paste suspicious message, WhatsApp / Telegram export text, email, call transcript or URLs here…"></textarea>
+              <div class="field-meta"><span>Personal details are not needed. Remove passwords, OTPs and full account numbers.</span><span id="evidenceCount">0 / 30000</span></div>
+            </section>
+
+            <section class="panel-card form-card">
+              <div class="panel-heading"><div><div class="eyebrow">STEP 02 · ATTACH EVIDENCE</div><h3>Add files to investigate</h3><p>Combine different evidence types in one report.</p></div><span class="step-chip">02 / 03</span></div>
+              <label class="upload-zone" for="evidenceFiles" id="dropZone">
+                <input id="evidenceFiles" type="file" multiple accept="image/*,video/*,audio/*,.pdf,.txt,.csv,.json,.html,.htm,.docx">
+                <span class="upload-icon">↑</span><strong>Drop files here or <u>browse files</u></strong><small>Images · Audio · Video · PDF · DOCX · TXT · CSV · JSON · HTML</small><small class="upload-limit">Maximum 5 media files · 20 MB each · 40 MB total</small>
+              </label>
+              <div id="fileList" class="file-list"></div>
+              <div class="upload-note"><span>ⓘ</span><span>WhatsApp and Telegram exports can be imported as text or JSON/HTML. Add exported media files separately to connect them to the conversation. SPOTTER does not access apps silently.</span></div>
+            </section>
+
+            <section class="panel-card form-card">
+              <div class="panel-heading"><div><div class="eyebrow">STEP 03 · INVESTIGATION CONTEXT</div><h3>Where did this happen?</h3><p>Location is optional and entered by you.</p></div><span class="step-chip">03 / 03</span></div>
+              <div class="location-grid">
+                <div><label for="localityInput">LOCALITY / NEIGHBOURHOOD</label><input id="localityInput" type="text" placeholder="e.g. Avaniyapuram"></div>
+                <div><label for="cityInput">DISTRICT / CITY</label><input id="cityInput" type="text" placeholder="e.g. Madurai"></div>
+                <div><label for="stateInput">STATE</label><input id="stateInput" type="text" placeholder="e.g. Tamil Nadu"></div>
+                <div><label for="countryInput">COUNTRY</label><input id="countryInput" type="text" value="India"></div>
+              </div>
+              <div class="scope-steps"><span class="scope-label">INVESTIGATION ORDER</span><div><b>01</b> Locality <i>→</i> <b>02</b> District / city <i>→</i> <b>03</b> State <i>→</i> <b>04</b> Country <i>→</i> <b>05</b> Global</div></div>
+              <div class="mode-row"><div><label for="analysisDepth">ANALYSIS MODE</label><small>Deep review uses Gemini 4 Carbon and requires paid API access; it may cost more.</small></div><select id="analysisDepth"><option value="standard">Standard · Gemini Flash (fast)</option><option value="deep">Deep review · Gemini 4 Carbon</option></select></div>
+              <label class="consent-line"><input type="checkbox" id="consentCheck"><span>I confirm I am allowed to submit this evidence for analysis. I understand that my submitted evidence is sent to Google Gemini and temporary storage; I have reviewed the provider data terms and have permission to submit it. I will not upload passwords, OTPs, intimate images or unrelated private conversations.</span></label>
+              <div class="upload-note data-use-note"><span>!</span><span><b>Important:</b> Google's Gemini Free API tier may use submitted content to improve products. Until you verify your API tier's current data terms, test only with synthetic or redacted material. Never upload another person's private messages or recordings without permission.</span></div>
+              <button class="button primary analyze-button" id="analyzeButton"><span>Analyse evidence</span><b>→</b></button>
+              <div class="analysis-disclaimer">SPOTTER provides risk indicators, not a legal finding or guarantee. It cannot prove identity or definitively determine whether media is genuine.</div>
+            </section>
+          </div>
+          <aside class="right-column">
+            <section class="panel-card side-info"><span class="side-symbol">◈</span><h3>One connected investigation</h3><p>SPOTTER looks for connections between the text, files, URLs and conversation context you submit.</p><div class="mini-flow"><span>Message</span><i>+</i><span>Screenshot</span><i>+</i><span>Call</span><em>↓</em><strong>Combined review</strong></div></section>
+            <section class="panel-card side-info"><h3>What gets checked?</h3><ul class="check-list"><li>Requests for OTPs, PINs or money</li><li>Urgency, threats and pressure tactics</li><li>Suspicious domains and links</li><li>Impersonation and payment patterns</li><li>Context across supplied conversations</li><li>Media and document warning signs</li></ul></section>
+            <section class="panel-card privacy-box"><span class="privacy-icon">⌑</span><h3>Temporary by design</h3><p>Raw uploads are removed after processing. Saved reports contain findings and metadata, not the original files or complete chat content.</p></section>
+          </aside>
+        </div>
+        <section id="resultPanel" class="result-panel hidden" aria-live="polite"></section>
+      </section>
+
+      <section class="page-view" id="view-communications">
+        <div class="page-heading"><div class="eyebrow">COMMUNICATION INTELLIGENCE</div><h1>Review your conversations</h1><p>Import communication history you are authorized to share. SPOTTER checks patterns across the supplied conversation, not just isolated words.</p></div>
+        <div class="comm-grid">
+          <article class="panel-card comm-card"><div class="comm-logo whatsapp">◉</div><h3>WhatsApp export</h3><p>Import a chat export as a TXT file. Include media separately when relevant.</p><button class="button secondary full" data-import="whatsapp">Choose WhatsApp export</button></article>
+          <article class="panel-card comm-card"><div class="comm-logo telegram">➤</div><h3>Telegram export</h3><p>Import Telegram Desktop JSON or HTML exports, including an individual chat.</p><button class="button secondary full" data-import="telegram">Choose Telegram export</button></article>
+          <article class="panel-card comm-card"><div class="comm-logo call">☎</div><h3>Call history & recordings</h3><p>Supply call logs as CSV/text, call transcripts or lawfully obtained recordings.</p><button class="button secondary full" data-import="calls">Choose call evidence</button></article>
+        </div>
+        <section class="panel-card import-guide"><div class="panel-heading"><div><div class="eyebrow">SUPPORTED IMPORT WORKFLOW</div><h3>How to prepare your exports</h3></div></div><div class="guide-grid"><div><b>WhatsApp</b><p>Open the chat → More options → Export chat. Choose without media or include media, then upload the export.</p><a href="https://faq.whatsapp.com/1180414079177245/" target="_blank" rel="noopener noreferrer">WhatsApp export guide ↗</a></div><div><b>Telegram</b><p>Use Telegram Desktop → Settings → Advanced → Export Telegram data, or export an individual chat.</p><a href="https://telegram.org/blog/export-and-more" target="_blank" rel="noopener noreferrer">Telegram export guide ↗</a></div><div><b>Calls and SMS</b><p>Import a transcript or file already available to you. SPOTTER does not read your phone's live call log or record calls from a browser.</p><span class="muted-text">User-supplied evidence only</span></div></div></section>
+        <div class="privacy-callout"><b>Privacy & consent:</b> Only upload conversations you are entitled to share. Consider removing unrelated personal messages and third-party details first. Never use SPOTTER to secretly monitor another person's communications.</div>
+      </section>
+
+      <section class="page-view" id="view-intelligence">
+        <div class="page-heading"><div class="eyebrow">LOCALITY-FIRST THREAT CONTEXT</div><h1>Threat intelligence</h1><p>SPOTTER organizes an investigation from the closest supplied location outward. Live local incident feeds are not assumed unless a source is configured.</p></div>
+        <section class="panel-card"><div class="panel-heading"><div><div class="eyebrow">INVESTIGATION RADIUS</div><h3>Five levels, in this order</h3></div><span class="status-label">USER-CONTROLLED LOCATION</span></div><div class="radius-list"><div><span>01</span><div><b>Locality / neighbourhood</b><small>Specific location and locally relevant context you provide</small></div><i>START HERE</i></div><div><span>02</span><div><b>District / city</b><small>Wider city patterns and relevant organisations</small></div></div><div><span>03</span><div><b>State</b><small>Regional language and state-level advisories</small></div></div><div><span>04</span><div><b>Country</b><small>National cybercrime and financial-security guidance</small></div></div><div><span>05</span><div><b>Global</b><small>International patterns and cross-border techniques</small></div></div></div></section>
+        <section class="panel-card"><div class="panel-heading"><div><div class="eyebrow">SOURCE TRANSPARENCY</div><h3>What SPOTTER can verify</h3></div></div><div class="source-grid"><div><b>Configured web research</b><p>Optional Gemini Search grounding can provide dated web sources in deep review, if enabled by the site operator.</p></div><div><b>URL reputation</b><p>Optional Google Web Risk lookup can check supplied URLs when the backend key is configured.</p></div><div><b>No fabricated local alerts</b><p>Without live local feeds, SPOTTER will say that locality-specific claims are unverified rather than inventing incidents.</p></div></div></section>
+      </section>
+
+      <section class="page-view" id="view-history">
+        <div class="page-heading"><div class="eyebrow">YOUR PRIVATE REPORT LIBRARY</div><h1>History</h1><p>Saved report summaries are linked to this browser. Uploaded evidence is not retained in this library.</p></div>
+        <section class="panel-card"><div class="panel-heading"><div><h3>Investigation history</h3><p id="historySubtitle">No saved reports yet.</p></div><button class="button secondary small-button" id="refreshHistory">↻ Refresh</button></div><div id="historyList" class="history-list"><div class="empty-state">Your saved reports will appear here.</div></div></section>
+      </section>
+
+      <section class="page-view" id="view-account">
+        <div class="page-heading"><div class="eyebrow">PRIVACY</div><h1>Your data</h1><p>No sign-up needed. Saved reports are linked to this browser; clearing its data removes your access to them.</p></div>
+        <div class="account-grid">
+          <section class="panel-card account-info"><div class="eyebrow">PRIVACY CONTROLS</div><h3>Designed around your evidence</h3><div class="privacy-feature"><span>⌑</span><div><b>Temporary raw files</b><p>Files are deleted after analysis. A cleanup task removes abandoned temporary uploads.</p></div></div><div class="privacy-feature"><span>▦</span><div><b>Private saved reports</b><p>Supabase row-level security restricts each visitor to their own investigation records.</p></div></div><div class="privacy-feature"><span>⌖</span><div><b>Optional location</b><p>Locality is provided manually; browser location is not collected automatically.</p></div></div><div class="privacy-feature"><span>↗</span><div><b>Third-party AI processing</b><p>Evidence is sent to Gemini for the requested analysis. Check the provider's terms and your deployment privacy notice before public launch.</p></div></div><div id="dataPanel" class="signed-in-panel hidden"><button class="text-button danger-text" id="deleteAccountButton">Delete my data and saved reports</button></div></section>
+        </div>
+      </section>
+
+      <footer class="main-footer"><span><b>SPOTTER</b> · Spot Scams. Stop Fraud.</span><span>AI-assisted education and risk indicators · <a href="/privacy.html">Privacy & data use</a> · Verify important claims independently</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="busyOverlay" class="busy-overlay hidden"><div class="busy-card"><div class="spinner"></div><h3 id="busyTitle">Reviewing your evidence</h3><p id="busyText">Securely preparing your investigation…</p><small>Do not close this page while processing is active.</small></div></div>
+  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/motion.js"></script>
+<dialog id="review"><h2>Check before sending</h2><ul id="reviewList"></ul><p>This will be sent to temporary storage and Google Gemini.</p><button class="button primary" id="reviewSend" type="button">Send for checking</button> <button class="button secondary" id="reviewBack" type="button">Go back</button></dialog>
+</body>
+</html>

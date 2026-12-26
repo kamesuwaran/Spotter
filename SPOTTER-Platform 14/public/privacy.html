@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081326">
+  <title>SPOTTER — Privacy & Data Use</title>
+  <link rel="icon" href="/assets/spotter-eye-logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="/src/styles.css">
+  <style>
+    .privacy-document{max-width:860px;margin:42px auto;padding:0 22px 70px;color:var(--text,#eef4ff)}
+    .privacy-document h1{font-size:clamp(2rem,5vw,3.3rem);margin:.35rem 0 1rem;letter-spacing:-.04em}
+    .privacy-document h2{margin:2rem 0 .5rem;font-size:1.22rem}
+    .privacy-document p,.privacy-document li{color:var(--muted,#9aaac0);line-height:1.7}
+    .privacy-document a{color:var(--accent,#65a8ff)}
+    .privacy-alert{border:1px solid var(--line,#293954);border-radius:14px;padding:16px;background:rgba(240,170,70,.08);margin:20px 0}
+    .privacy-alert p{margin:6px 0 0}
+    .privacy-logo{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.16em}
+    .privacy-logo img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:10px}
+  </style>
+</head>
+<body>
+  <main class="privacy-document">
+    <a class="privacy-logo" href="/"><img src="/assets/spotter-eye-logo.jpg" alt="SPOTTER eye logo">SPOTTER</a>
+    <div class="eyebrow" style="margin-top:30px">PRIVACY & DATA USE</div>
+    <h1>Understand what happens to your data.</h1>
+    <p>This is a product privacy notice template for this SPOTTER deployment. The site operator must replace the bracketed contact details and review this notice against the actual hosting, AI and storage configuration before accepting public users.</p>
+    <div class="privacy-alert"><b>Do not upload sensitive material while testing.</b><p>Google's Gemini API has different data-use terms for Free and paid tiers. The Free tier may use submitted content to improve Google's products. Confirm the exact terms of your API project before analysing real conversations, recordings or personal documents. Use synthetic or redacted test files until then.</p></div>
+    <h2>1. Who operates this site?</h2>
+    <p>Operator: <b>[Add the responsible individual or organisation]</b><br>Privacy contact: <b>[Add a monitored contact email]</b><br>Website: <b>[Add your production domain]</b></p>
+    <h2>2. Information SPOTTER processes</h2>
+    <ul>
+      <li>An anonymous identifier for your browser, handled by Supabase Authentication. No email address or password is requested.</li>
+      <li>Questions, concerns, pasted text, URLs and optional locality information that you submit.</li>
+      <li>Uploaded images, audio, video, PDFs and supported documents.</li>
+      <li>Generated analysis reports, risk indicators, evidence excerpts and source references saved against that anonymous identifier.</li>
+      <li>Temporary technical records used to run an analysis job, enforce usage limits and remove temporary files.</li>
+    </ul>
+    <h2>3. How information is processed</h2>
+    <p>SPOTTER sends submitted text and temporary files to the configured Google Gemini API for analysis. Files are staged in a private Supabase Storage bucket and passed to Gemini's Files API when media processing is required. If enabled by the site operator, URLs may be checked using Google Web Risk and deep investigations may use Gemini Google Search grounding. These providers process data under their own service terms and policies.</p>
+    <h2>4. Temporary files and saved reports</h2>
+    <p>SPOTTER attempts to delete raw Supabase uploads and Gemini file references after analysis completes. An hourly cleanup task removes abandoned temporary storage objects. Deletion can fail during provider outages, so the site cannot promise instantaneous deletion in every circumstance. Saved report summaries remain in the user's private account until the user deletes them or deletes the account. Job-status records are periodically pruned.</p>
+    <h2>5. Communication histories and consent</h2>
+    <p>SPOTTER does not secretly read WhatsApp, Telegram, SMS or phone-call databases, and this website does not monitor live calls. Users must explicitly upload exports, call logs, recordings or transcripts they are authorized to submit. Do not upload unrelated private conversations, passwords, OTPs, payment-card details, government identity numbers, intimate material, or another person's private recordings without appropriate permission.</p>
+    <h2>6. Location</h2>
+    <p>Locality information is optional and entered manually. The current website does not automatically request precise browser geolocation. Location is used as context in the selected locality → district/city → state → country → global investigation sequence.</p>
+    <h2>7. Anonymous access and security</h2>
+    <p>Supabase Row Level Security restricts saved reports and job-status records to the browser session that created them. The Gemini API key and Supabase service-role key are kept in server-side Netlify environment variables and must never be placed in public browser code or committed to the repository. No system can guarantee absolute security; public deployment requires ongoing review and monitoring.</p>
+    <h2>8. Your choices</h2>
+    <ul>
+      <li>Choose whether to submit optional location information.</li>
+      <li>Review and remove evidence before upload.</li>
+      <li>Delete saved reports from your history.</li>
+      <li>Use "Delete my data" to remove your anonymous identifier and saved records.</li>
+      <li>Contact the site operator for privacy questions or requests: <b>[Add contact email]</b>.</li>
+    </ul>
+    <h2>9. Not a guarantee or emergency service</h2>
+    <p>SPOTTER produces AI-assisted risk indicators, not proof that a person, message, call or file is fraudulent or safe. It does not provide legal advice, guarantee detection, file police reports or replace official verification. For India, use official cybercrime reporting channels if you believe you have been defrauded.</p>
+    <h2>10. Before public launch</h2>
+    <p>The site operator must fill in the operator identity and contact details, confirm actual provider data handling and retention settings, choose the permitted audience and age policy, and obtain appropriate privacy/legal review for the jurisdictions served. Do not treat this template as a legally reviewed privacy policy.</p>
+    <p><a href="/">← Back to SPOTTER</a></p>
+  </main>
+</body>
+</html>
